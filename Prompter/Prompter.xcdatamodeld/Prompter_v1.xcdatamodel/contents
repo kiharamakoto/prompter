@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model name="Prompter" userDefinedModelVersionIdentifier="v1" type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="21500" systemVersion="24A000" minimumToolsVersion="Xcode 9.0" sourceLanguage="Swift">
+    <entity name="CDPrompt" representedClassName="CDPrompt" syncable="YES">
+        <attribute name="id" attributeType="UUID" optional="YES" defaultValueString="00000000-0000-0000-0000-000000000000" usesScalarValueType="NO"/>
+        <attribute name="title" attributeType="String" optional="NO" defaultValueString="" usesScalarValueType="NO"/>
+        <attribute name="bodyText" attributeType="String" optional="NO" defaultValueString="" usesScalarValueType="NO"/>
+        <attribute name="bodyRTFD" attributeType="Binary" optional="YES" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="bodySize" attributeType="Integer 64" optional="NO" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="starColorRaw" attributeType="String" optional="YES" usesScalarValueType="NO"/>
+        <attribute name="isProtected" attributeType="Boolean" optional="NO" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="createdAt" attributeType="Date" optional="YES" usesScalarValueType="NO"/>
+        <attribute name="updatedAt" attributeType="Date" optional="YES" usesScalarValueType="NO"/>
+        <relationship name="group" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CDGroup" inverseName="prompts" inverseEntity="CDGroup"/>
+        <relationship name="tags" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="CDTag" inverseName="prompts" inverseEntity="CDTag"/>
+        <relationship name="attachments" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="CDAttachment" inverseName="prompt" inverseEntity="CDAttachment"/>
+    </entity>
+    <entity name="CDAttachment" representedClassName="CDAttachment" syncable="YES">
+        <attribute name="id" attributeType="UUID" optional="YES" defaultValueString="00000000-0000-0000-0000-000000000000" usesScalarValueType="NO"/>
+        <attribute name="fileName" attributeType="String" optional="NO" defaultValueString="" usesScalarValueType="NO"/>
+        <attribute name="data" attributeType="Binary" optional="YES" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="fileSize" attributeType="Integer 64" optional="NO" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="typeIdentifier" attributeType="String" optional="YES" usesScalarValueType="NO"/>
+        <attribute name="order" attributeType="Integer 32" optional="NO" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="createdAt" attributeType="Date" optional="YES" usesScalarValueType="NO"/>
+        <relationship name="prompt" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CDPrompt" inverseName="attachments" inverseEntity="CDPrompt"/>
+    </entity>
+    <entity name="CDGroup" representedClassName="CDGroup" syncable="YES">
+        <attribute name="id" attributeType="UUID" optional="YES" defaultValueString="00000000-0000-0000-0000-000000000000" usesScalarValueType="NO"/>
+        <attribute name="name" attributeType="String" optional="NO" defaultValueString="" usesScalarValueType="NO"/>
+        <attribute name="order" attributeType="Integer 32" optional="NO" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="parent" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CDGroup" inverseName="children" inverseEntity="CDGroup"/>
+        <relationship name="children" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="CDGroup" inverseName="parent" inverseEntity="CDGroup"/>
+        <relationship name="prompts" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="CDPrompt" inverseName="group" inverseEntity="CDPrompt"/>
+    </entity>
+    <entity name="CDTag" representedClassName="CDTag" syncable="YES">
+        <attribute name="id" attributeType="UUID" optional="YES" defaultValueString="00000000-0000-0000-0000-000000000000" usesScalarValueType="NO"/>
+        <attribute name="name" attributeType="String" optional="NO" defaultValueString="" usesScalarValueType="NO"/>
+        <attribute name="order" attributeType="Integer 32" optional="NO" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="prompts" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="CDPrompt" inverseName="tags" inverseEntity="CDPrompt"/>
+    </entity>
+</model>
